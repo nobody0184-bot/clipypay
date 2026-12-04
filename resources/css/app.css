@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-canvas: #0d1117;
+    --color-sidebar: #111820;
+    --color-panel: #171f29;
+    --color-brand: #00c781;
+    --color-secondary: #9aa8a2;
+    --color-muted: #788780;
+    --color-primary: #f1f5f3;
+    --color-line: #26332f;
+    --color-success: #00c781;
+    --color-error: #ff5c5c;
+}
+
+:root {
+    color-scheme: dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 0.75rem;
+    left: 0.75rem;
+    transform: translateY(-180%);
+    border-radius: 0.5rem;
+    background: #00c781;
+    padding: 0.65rem 0.9rem;
+    color: #07241a;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.panel-card {
+    border: 1px solid #26332f;
+    border-radius: 0.75rem;
+    background: #171f29;
+    box-shadow: 0 7px 22px rgb(0 0 0 / 8%);
+}
+
+.metric-card {
+    min-width: 0;
+    border: 1px solid #26332f;
+    border-radius: 0.75rem;
+    background: #171f29;
+    padding: 1.125rem;
+    box-shadow: 0 7px 22px rgb(0 0 0 / 8%);
+}
+
+.metric-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid #2a3835;
+    border-radius: 0.6rem;
+    background: #131b22;
+    color: #9aa8a2;
+}
+
+.metric-icon-accent {
+    border-color: rgb(0 199 129 / 22%);
+    background: rgb(0 199 129 / 9%);
+    color: #00c781;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.2rem;
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    color: #9aa8a2;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+.nav-link:hover {
+    background: #182129;
+    color: #f1f5f3;
+}
+
+.nav-link-active {
+    background: #193027;
+    color: #6be7b0;
+}
+
+.nav-link-active::before {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: -0.75rem;
+    width: 2px;
+    border-radius: 0 2px 2px 0;
+    background: #00c781;
+    content: '';
+}
+
+.icon-button {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    color: #9aa8a2;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+    border-color: #26332f;
+    background: #171f29;
+    color: #f1f5f3;
+}
+
+.action-card {
+    position: relative;
+    min-height: 116px;
+    border: 1px solid #26332f;
+    border-radius: 0.75rem;
+    background: #171f29;
+    padding: 0.9rem;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.action-card:hover {
+    border-color: #395348;
+    background: #19242a;
+}
+
+.button-secondary {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #304038;
+    border-radius: 0.55rem;
+    background: #171f29;
+    padding: 0.5rem 0.8rem;
+    color: #d7dfdb;
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.button-secondary:hover {
+    border-color: #456453;
+    background: #1b2926;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 500;
+}
+
+.status-success {
+    background: rgb(0 199 129 / 10%);
+    color: #6be7b0;
+}
+
+.status-error {
+    background: rgb(255 92 92 / 10%);
+    color: #ff8585;
+}
+
+.status-pending {
+    background: rgb(211 166 62 / 10%);
+    color: #dfc174;
+}
+
+:focus-visible {
+    outline: 2px solid #6be7b0;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
